@@ -1,0 +1,9 @@
+    Error: expect(locator).toHaveText(expected) failed
+    - Expected  - 1
+    + Received  + 1
+    -   "Mango",
+        "Zebra",
+    +   "Mango",
+        "Apple",
+        "banana",
+  1 failed

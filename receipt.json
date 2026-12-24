@@ -1,0 +1,164 @@
+{
+  "base": "02976c322438efe34dafe7cf229016b6ca51ea72",
+  "candidate": "98cc8aed2b0dead8504c15d06d0c49c921d97b4b",
+  "contract_sha256": "3a09c35f0ddcc1f80511dd5d911ba4dbe0fd7c0114ddc377a644dcd8eabf25ec",
+  "regression_paths": [
+    "e2e/tests/sidebar/sort-collections/sort-collections.spec.ts"
+  ],
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "PLAYWRIGHT_HTML_OPEN=never node_modules/.bin/playwright test e2e/tests/sidebar/sort-collections/sort-collections.spec.ts --project=default --workers=1 --reporter=list 2>&1 | grep -E '^ +(Error: expect|[+-] +(Expected|Received)|[+-]? *\"(Mango|Zebra|Apple|banana)\"|[0-9]+ (passed|failed))'"
+  ],
+  "before": {
+    "exit": 1,
+    "expected_exit": 1,
+    "signal": "+   \"Mango\"",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "4e7b140078bf5d38bdc5ffe2541f23793e60cc0f30be57d5fb6c60effe7d70fd",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "1 passed",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "4adbebcefa38bd1d40d15784746ae9468422260d196d04a930dab76895705270",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "Electron sidebar sort, clear and drag",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "dependencies-ready",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "886e55cd1460b1c16428ad4805a482e408ddb0bc58a7f784dbc4825bd92cf776",
+        "passed": true,
+        "name": "Install locked dependencies and build libraries",
+        "command": [
+          "bash",
+          "-ec",
+          "export HUSKY=0 npm_config_audit=false npm_config_fund=false\n{ npm ci --legacy-peer-deps\n\n        npm run build:graphql-docs\n        npm run build:bruno-query\n        npm run build:bruno-common\n        npm run sandbox:bundle-libraries --workspace=packages/bruno-js\n        npm run build:bruno-converters\n        npm run build:bruno-requests\n        npm run build:schema-types\n        npm run build:bruno-filestore\n        npm run build:bruno-io\n        npm run build:bruno-sqlite\n        npm run generate:script-api-manifest\n\n} >install.log 2>&1\necho dependencies-ready"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "dependencies-ready",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "886e55cd1460b1c16428ad4805a482e408ddb0bc58a7f784dbc4825bd92cf776",
+        "passed": true,
+        "name": "Install locked dependencies and build libraries",
+        "command": [
+          "bash",
+          "-ec",
+          "export HUSKY=0 npm_config_audit=false npm_config_fund=false\n{ npm ci --legacy-peer-deps\n\n        npm run build:graphql-docs\n        npm run build:bruno-query\n        npm run build:bruno-common\n        npm run sandbox:bundle-libraries --workspace=packages/bruno-js\n        npm run build:bruno-converters\n        npm run build:bruno-requests\n        npm run build:schema-types\n        npm run build:bruno-filestore\n        npm run build:bruno-io\n        npm run build:bruno-sqlite\n        npm run generate:script-api-manifest\n\n} >install.log 2>&1\necho dependencies-ready"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "53943192bbf80feaf4eca8786f21b39783deca8c9d61b42ff51d0b738e9a1bc9",
+          "passed": true,
+          "name": "resolves collection without ghost entry",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "npm test --workspace=packages/bruno-app -- --runInBand src/utils/collections/buildSidebarEntries.spec.js -t 'resolves collection without ghost entry' 2>&1 | grep -E '^(Test Suites|Tests):'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "53943192bbf80feaf4eca8786f21b39783deca8c9d61b42ff51d0b738e9a1bc9",
+          "passed": true,
+          "name": "keeps case-sensitive behavior",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "npm test --workspace=packages/bruno-app -- --runInBand src/utils/collections/buildSidebarEntries.spec.js -t 'keeps case-sensitive behavior' 2>&1 | grep -E '^(Test Suites|Tests):'"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "53943192bbf80feaf4eca8786f21b39783deca8c9d61b42ff51d0b738e9a1bc9",
+          "passed": true,
+          "name": "resolves collection without ghost entry",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "npm test --workspace=packages/bruno-app -- --runInBand src/utils/collections/buildSidebarEntries.spec.js -t 'resolves collection without ghost entry' 2>&1 | grep -E '^(Test Suites|Tests):'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "53943192bbf80feaf4eca8786f21b39783deca8c9d61b42ff51d0b738e9a1bc9",
+          "passed": true,
+          "name": "keeps case-sensitive behavior",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "npm test --workspace=packages/bruno-app -- --runInBand src/utils/collections/buildSidebarEntries.spec.js -t 'keeps case-sensitive behavior' 2>&1 | grep -E '^(Test Suites|Tests):'"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "442 passed",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "4d538e84fef2eebca6c16864c6ae43c347b913acda6e48e45e6b4342c3c1ebe1",
+      "passed": true,
+      "name": "Collection reducers, utilities and snapshots",
+      "command": [
+        "bash",
+        "-o",
+        "pipefail",
+        "-c",
+        "npm test --workspace=packages/bruno-app -- --runInBand src/providers/ReduxStore/slices/collections src/utils/collections src/providers/ReduxStore/middlewares/snapshot 2>&1 | grep -E '^(Test Suites|Tests):'"
+      ]
+    },
+    "exclusions": {
+      "failure": "This only changes ordering in memory and adds no error handling."
+    }
+  },
+  "verdict": "verified"
+}
